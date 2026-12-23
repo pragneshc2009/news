@@ -1,19 +1,26 @@
 import Link from "next/link";
 
+import { DUMMY_NEWS } from "@/dummy-news";
+import Image from "next/image";
+
 export default function NewsPage() {
   return (
     <div id="news">
       <h1>News Page</h1>
-      <ul>
-        <li>
-            <Link href="/news/first-news">News Item 1</Link>
-        </li>
-        <li>
-            <Link href="/news/second-news">News Item 2</Link>
-        </li>
-        <li>
-            <Link href="/news/third-news">News Item 3</Link>
-        </li>
+      <ul className="news-list">
+        {DUMMY_NEWS.map((newsItem) => (
+          <li key={newsItem.id}>
+            <Link href={`/news/${newsItem.slug}`}>
+              <Image
+                src={`/images/news/${newsItem.image}`}
+                alt={newsItem.title}
+                width={400}
+                height={300}
+              />
+              <span>{newsItem.title}</span>
+            </Link>
+          </li>
+        ))}
       </ul>
     </div>
   );
