@@ -27,6 +27,11 @@ export default async function FilteredNewsPage({ params }) {
         newsConetent = <NewsList news={news} />;
     }
 
+    if ((selectedYear && !getAvailableNewsYears().includes(+selectedYear)) || 
+        (selectedYear && selectedMonth && !getAvailableNewsMonths(selectedYear).includes(+selectedMonth))) {
+        throw new Error("Invalid Filter.");
+    }
+
     return (
         <div>
             <header id="archive-header">
