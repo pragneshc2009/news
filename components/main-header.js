@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import NavLink from "./nav-link";
 
@@ -10,10 +11,14 @@ export default function MainHeader() {
             <nav>
                 <ul>
                     <li>
-                        <NavLink href="/news">News</NavLink>
+                        <Suspense fallback={<Link href="/news">News</Link>}>
+                            <NavLink href="/news">News</NavLink>
+                        </Suspense>
                     </li>
                     <li>
-                        <NavLink href="/archive">Archive</NavLink>
+                        <Suspense fallback={<Link href="/archive">Archive</Link>}>
+                            <NavLink href="/archive">Archive</NavLink>
+                        </Suspense>
                     </li>
                 </ul>
             </nav>
